@@ -1,0 +1,184 @@
+# streamlit_app.py
+import streamlit as st
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+APPROVAL_FILE = Path("data/approval_queue.json")
+
+st.set_page_config(page_title="Agentic Email Processor", layout="wide")
+
+# ---------- Helpers ----------
+def load_queue():
+    if not APPROVAL_FILE.exists():
+        return []
+    with open(APPROVAL_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_queue(queue):
+    with open(APPROVAL_FILE, "w", encoding="utf-8") as f:
+        json.dump(queue, f, indent=2, ensure_ascii=False)
+
+def update_item_status(queue, draft_id, new_status, reviewer=None, note=None):
+    for item in queue:
+        if item.get("draft_id") == draft_id:
+            item["status"] = new_status
+            item["reviewer"] = reviewer or item.get("reviewer")
+            item["review_note"] = note or item.get("review_note")
+            item["reviewed_at"] = datetime.now().isoformat()
+            break
+    save_queue(queue)
+
+def save_edited_message(queue, draft_id, edited_message):
+    for item in queue:
+        if item.get("draft_id") == draft_id:
+            item["final_draft"] = edited_message
+            item["status"] = "pending" if item.get("status") != "approved" else item.get("status")
+            break
+    save_queue(queue)
+
+# ---------- UI ----------
+st.title("Agentic Email Processor")
+st.markdown("### Inbox / Draft Approval Dashboard")
+
+queue = load_queue()
+
+# Filters row
+col1, col2, col3 = st.columns([1,3,1])
+with col1:
+    view_status = st.radio("Show", ["Pending", "Processed", "All"], index=0, horizontal=False)
+with col2:
+    q = st.text_input("Search subject / customer / claim", "")
+with col3:
+    st.write(" ")  # spacer
+    if st.button("Refresh"):
+        queue = load_queue()
+        st.experimental_rerun()
+
+# Filter queue list
+def match(item):
+    s = (item.get("intent","") + " " + item.get("sub_intent","") + " " + item.get("customer_data",{}).get("name","") + " " + item.get("final_draft","")).lower()
+    if q and q.lower() not in s:
+        return False
+    if view_status == "Pending":
+        return item.get("status","pending") == "pending"
+    if view_status == "Processed":
+        return item.get("status","pending") not in ("pending", None)
+    return True
+
+items = [it for it in queue if match(it)]
+items = sorted(items, key=lambda i: i.get("timestamp",""), reverse=True)
+
+# Layout: left list, center email, right actions
+left, center, right = st.columns([1.2, 3, 1])
+
+with left:
+    st.subheader("Pending")
+    selected = st.radio("Select draft", [it["draft_id"] + " — " + (it.get("customer_data",{}).get("name") or it.get("intent")) for it in items], index=0 if items else -1, key="sel")
+    selected_id = None
+    if selected:
+        selected_id = selected.split(" — ")[0]
+
+    st.markdown("---")
+    st.write(f"Showing {len(items)} items")
+
+with center:
+    if not selected_id:
+        st.info("Select a draft from the left to view details.")
+    else:
+        item = next((i for i in items if i["draft_id"] == selected_id), None)
+        if not item:
+            st.warning("Selected draft not found (it may have been updated). Refresh.")
+        else:
+            st.header(item.get("intent","") + " — " + item.get("sub_intent",""))
+            st.write(f"**Draft ID:** {item.get('draft_id')}")
+            st.write(f"**Customer:** {item.get('customer_data',{}).get('name','-')}")
+            st.write(f"**Timestamp:** {item.get('timestamp','-')}")
+            st.markdown("---")
+
+            st.subheader("Message Preview")
+            # show base and final
+            st.markdown("**Base draft**")
+            st.code(item.get("base_draft",""), language="text")
+            st.markdown("**AI Enhanced / Final draft (editable)**")
+            edited = st.text_area("Edit draft before approval", value=item.get("final_draft",""), height=300, key="editor_"+item["draft_id"])
+
+            # attachments (mock)
+            st.markdown("**Attachments**")
+            atts = item.get("attachments", [])
+            if not atts:
+                st.write("No attachments")
+            else:
+                for a in atts:
+                    st.write(f"- {a}")
+
+            st.markdown("---")
+            st.subheader("Email Metadata")
+            md = item.get("customer_data", {})
+            st.write(md)
+
+with right:
+    st.subheader("Actions")
+    if not selected_id:
+        st.write("Choose a draft to see actions.")
+    else:
+        item = next((i for i in queue if i["draft_id"] == selected_id), None)
+        if item:
+            reviewer = st.text_input("Reviewer name", value=item.get("reviewer",""), key="rev_"+item["draft_id"])
+            note = st.text_area("Review note (optional)", value=item.get("review_note",""), height=100, key="note_"+item["draft_id"])
+
+            cola, colb = st.columns(2)
+            with cola:
+                if st.button("Approve", key="approve_"+item["draft_id"]):
+                    # save edited message then approve
+                    save_edited_message(queue, item["draft_id"], st.session_state.get("editor_"+item["draft_id"], item.get("final_draft","")))
+                    update_item_status(queue, item["draft_id"], "approved", reviewer=reviewer, note=note)
+                    st.success("Approved ✅")
+                    st.experimental_rerun()
+
+            with colb:
+                if st.button("Reject", key="reject_"+item["draft_id"]):
+                    update_item_status(queue, item["draft_id"], "rejected", reviewer=reviewer, note=note)
+                    st.error("Rejected ❌")
+                    st.experimental_rerun()
+
+            if st.button("Send for Review (internal)"):
+                update_item_status(queue, item["draft_id"], "in_review", reviewer=reviewer, note=note)
+                st.info("Marked in_review")
+                st.experimental_rerun()
+
+            if st.button("Save edits"):
+                save_edited_message(queue, item["draft_id"], st.session_state.get("editor_"+item["draft_id"], item.get("final_draft","")))
+                st.success("Edits saved")
+
+            st.markdown("---")
+            st.subheader("History")
+            st.write(f"Status: **{item.get('status','pending')}**")
+            st.write(f"Reviewed at: {item.get('reviewed_at','-')}")
+            st.write(f"Reviewer: {item.get('reviewer','-')}")
+            st.write(f"Review note: {item.get('review_note','-')}")
+
+
+# footer: quick actions
+st.sidebar.markdown("---")
+if st.sidebar.button("Add demo draft"):
+    # create a demo draft (use simple structure)
+    demo = {
+        "draft_id": f"DRF-{datetime.now().strftime('%H%M%S')}",
+        "intent": "Claim",
+        "sub_intent": "Missing Documents",
+        "customer_data": {"name":"Demo User"},
+        "base_draft": "Dear Demo,\n\nBase draft body...",
+        "final_draft": "Dear Demo,\n\nFinal draft body (AI enhanced)...",
+        "status": "pending",
+        "timestamp": datetime.now().isoformat(),
+        "attachments": []
+    }
+    q = load_queue()
+    q.insert(0, demo)
+    save_queue(q)
+    st.experimental_rerun()
+
+st.sidebar.markdown("### Debug")
+st.sidebar.write(f"Queue file: {APPROVAL_FILE}")

@@ -1,0 +1,126 @@
+[
+  {
+    "email_id": "EML-1001",
+    "customer_email": "nikita@example.com",
+    "subject": "Claim documents pending?",
+    "body": "Hi team, I submitted my claim but I think some documents may still be missing. Please guide me.",
+    "priority": "high",
+    "intent": "Claim",
+    "sub_intent": "Missing Documents",
+    "customer_data": {
+      "name": "Nikita",
+      "claim_id": "CLM-55622",
+      "missing_docs": "- Aadhaar Card\n- Hospital Final Bill"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1002",
+    "customer_email": "arjun@example.com",
+    "subject": "Claim update request",
+    "body": "Hello, I want to know the status of my claim. It's been pending for some time.",
+    "priority": "high",
+    "intent": "Claim",
+    "sub_intent": "Claim Update Request",
+    "customer_data": {
+      "name": "Arjun",
+      "claim_id": "CLM-77991"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1003",
+    "customer_email": "swathi@example.com",
+    "subject": "Facing delay in claim",
+    "body": "My claim is still not processed. When can I expect an update?",
+    "priority": "high",
+    "intent": "Claim",
+    "sub_intent": "Claim Delay",
+    "customer_data": {
+      "name": "Swathi",
+      "claim_id": "CLM-44110",
+      "eta": "48 hours"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1004",
+    "customer_email": "rahul@example.com",
+    "subject": "Why was my claim rejected?",
+    "body": "I received a rejection message for my claim but no reason was provided.",
+    "priority": "high",
+    "intent": "Claim",
+    "sub_intent": "Claim Rejected",
+    "customer_data": {
+      "name": "Rahul",
+      "claim_id": "CLM-90901",
+      "reason": "Incorrect hospital bill format"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1005",
+    "customer_email": "meera@example.com",
+    "subject": "Bad support experience",
+    "body": "Your support team did not respond properly to my query.",
+    "priority": "high",
+    "intent": "Complaint",
+    "sub_intent": "Poor Support Experience",
+    "customer_data": {
+      "name": "Meera"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1006",
+    "customer_email": "dev@example.com",
+    "subject": "Payment deducted twice",
+    "body": "Money was deducted two times from my account while paying premium.",
+    "priority": "high",
+    "intent": "Complaint",
+    "sub_intent": "Payment Deduction Complaint",
+    "customer_data": {
+      "name": "Dev"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1007",
+    "customer_email": "ananya@example.com",
+    "subject": "Claim not updated yet",
+    "body": "It has been 7 days but no update on my claim. Very disappointed.",
+    "priority": "high",
+    "intent": "Complaint",
+    "sub_intent": "Claim Not Updated Complaint",
+    "customer_data": {
+      "name": "Ananya"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1008",
+    "customer_email": "sai@example.com",
+    "subject": "Received wrong document",
+    "body": "I requested policy document but received someone else's file.",
+    "priority": "high",
+    "intent": "Complaint",
+    "sub_intent": "Wrong Document Received",
+    "customer_data": {
+      "name": "Sai"
+    },
+    "draft_created": true
+  },
+  {
+    "email_id": "EML-1009",
+    "customer_email": "kavya@example.com",
+    "subject": "Escalate my issue",
+    "body": "My issue has not been resolved for a week. Please escalate immediately.",
+    "priority": "high",
+    "intent": "Complaint",
+    "sub_intent": "Escalation Request",
+    "customer_data": {
+      "name": "Kavya"
+    },
+    "draft_created": true
+  }
+]

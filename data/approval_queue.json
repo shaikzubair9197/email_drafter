@@ -1,0 +1,182 @@
+[
+  {
+    "draft_id": "DRF-TEST-0001",
+    "intent": "Claim",
+    "sub_intent": "Missing Documents",
+    "customer_data": {
+      "name": "Nikita",
+      "claim_id": "CLM-55622",
+      "missing_docs": "- Aadhaar Card\n- Hospital Final Bill"
+    },
+    "base_draft": "Dear Nikita,\n\nTo process your claim, please send the documents.",
+    "final_draft": "Dear Nikita,\n\nTo process your claim CLM-55622, we still require the following documents:\n- Aadhaar Card\n- Hospital Final Bill\nhi\nRegards,\nInsurance Support",
+    "status": "approved",
+    "timestamp": "2025-12-11T10:00:00",
+    "reviewer": "",
+    "review_note": "",
+    "reviewed_at": "2025-12-11T15:21:30.731038"
+  },
+  {
+    "draft_id": "DRF-2935F377",
+    "intent": "Claim",
+    "sub_intent": "Missing Documents",
+    "customer_data": {
+      "name": "Nikita",
+      "claim_id": "CLM-55622",
+      "missing_docs": "- Aadhaar Card\n- Hospital Final Bill"
+    },
+    "base_draft": "Dear Nikita,\n\nTo process your claim CLM-55622, we still need the following documents:\n- Aadhaar Card\n- Hospital Final Bill\n\nPlease upload them at the earliest.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Nikita,\n\nTo process your claim CLM-55622, we still need the following documents:\n- Aadhaar Card\n- Hospital Final Bill\n\nPlease upload them at the earliest.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:32.760371",
+    "email_id": "EML-1001",
+    "customer_email": "nikita@example.com",
+    "subject": "Claim documents pending?",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-5BB549B6",
+    "intent": "Claim",
+    "sub_intent": "Claim Update Request",
+    "customer_data": {
+      "name": "Arjun",
+      "claim_id": "CLM-77991"
+    },
+    "base_draft": "Dear Arjun,\n\nWe have received your request for an update on claim CLM-77991. Our team will get back to you shortly.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Arjun,\n\nWe have received your request for an update on claim CLM-77991. Our team will get back to you shortly.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:33.150025",
+    "email_id": "EML-1002",
+    "customer_email": "arjun@example.com",
+    "subject": "Claim update request",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-9D73D190",
+    "intent": "Claim",
+    "sub_intent": "Claim Delay",
+    "customer_data": {
+      "name": "Swathi",
+      "claim_id": "CLM-44110",
+      "eta": "48 hours"
+    },
+    "base_draft": "Dear Swathi,\n\nYour claim CLM-44110 is still in progress. Expected update time: 48 hours.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Swathi,\n\nYour claim CLM-44110 is still in progress. Expected update time: 48 hours.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:33.245590",
+    "email_id": "EML-1003",
+    "customer_email": "swathi@example.com",
+    "subject": "Facing delay in claim",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-A0D010C8",
+    "intent": "Claim",
+    "sub_intent": "Claim Rejected",
+    "customer_data": {
+      "name": "Rahul",
+      "claim_id": "CLM-90901",
+      "reason": "Incorrect hospital bill format"
+    },
+    "base_draft": "Dear Rahul,\n\nYour claim CLM-90901 has been rejected due to the following reason:\nIncorrect hospital bill format\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Rahul,\n\nYour claim CLM-90901 has been rejected due to the following reason:\nIncorrect hospital bill format\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:33.563195",
+    "email_id": "EML-1004",
+    "customer_email": "rahul@example.com",
+    "subject": "Why was my claim rejected?",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-A8CB783F",
+    "intent": "Complaint",
+    "sub_intent": "Poor Support Experience",
+    "customer_data": {
+      "name": "Meera"
+    },
+    "base_draft": "Dear Meera,\n\nWe are sorry for the inconvenience caused. Our team is reviewing your concern and will ensure better support.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Meera,\n\nWe are sorry for the inconvenience caused. Our team is reviewing your concern and will ensure better support.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:33.663757",
+    "email_id": "EML-1005",
+    "customer_email": "meera@example.com",
+    "subject": "Bad support experience",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-8B8491BA",
+    "intent": "Complaint",
+    "sub_intent": "Payment Deduction Complaint",
+    "customer_data": {
+      "name": "Dev"
+    },
+    "base_draft": "Dear Dev,\n\nWe noticed a complaint regarding payment deduction. Please allow us some time to verify and get back.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Dev,\n\nWe noticed a complaint regarding payment deduction. Please allow us some time to verify and get back.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:34.071057",
+    "email_id": "EML-1006",
+    "customer_email": "dev@example.com",
+    "subject": "Payment deducted twice",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-91F62352",
+    "intent": "Complaint",
+    "sub_intent": "Claim Not Updated Complaint",
+    "customer_data": {
+      "name": "Ananya"
+    },
+    "base_draft": "Dear Ananya,\n\nWe apologize for the delay in updating your claim status. We are reviewing it immediately.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Ananya,\n\nWe apologize for the delay in updating your claim status. We are reviewing it immediately.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:34.172882",
+    "email_id": "EML-1007",
+    "customer_email": "ananya@example.com",
+    "subject": "Claim not updated yet",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-6A62CC0D",
+    "intent": "Complaint",
+    "sub_intent": "Wrong Document Received",
+    "customer_data": {
+      "name": "Sai"
+    },
+    "base_draft": "Dear Sai,\n\nWe apologize for sending an incorrect document. We will resend the corrected copy shortly.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Sai,\n\nWe apologize for sending an incorrect document. We will resend the corrected copy shortly.\n\nRegards,\nInsurance Support",
+    "status": "pending",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:34.588037",
+    "email_id": "EML-1008",
+    "customer_email": "sai@example.com",
+    "subject": "Received wrong document",
+    "source_priority": "high"
+  },
+  {
+    "draft_id": "DRF-D4392289",
+    "intent": "Complaint",
+    "sub_intent": "Escalation Request",
+    "customer_data": {
+      "name": "Kavya"
+    },
+    "base_draft": "Dear Kavya,\n\nYour issue has been escalated to the senior support team. You will receive an update shortly.\n\nRegards,\nInsurance Support",
+    "final_draft": "Dear Kavya,\n\nYour issue has been escalated to the senior support team. You will receive an update shortly.\n\nRegards,\nInsurance Support",
+    "status": "approved",
+    "attachments": [],
+    "timestamp": "2025-12-11T17:12:34.683602",
+    "email_id": "EML-1009",
+    "customer_email": "kavya@example.com",
+    "subject": "Escalate my issue",
+    "source_priority": "high",
+    "reviewer": "ZUBAIR",
+    "review_note": "",
+    "reviewed_at": "2025-12-11T17:41:49.664031"
+  }
+]
